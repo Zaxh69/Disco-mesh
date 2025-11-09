@@ -1,0 +1,42 @@
+local MeshTypes = {
+	Enum.MeshType.Head,
+	Enum.MeshType.Torso,
+	Enum.MeshType.Wedge,
+	Enum.MeshType.Sphere,
+	Enum.MeshType.Cylinder,
+	Enum.MeshType.Brick
+}
+
+local function getAllParts()
+	local parts = {}
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("BasePart") then
+			table.insert(parts, obj)
+		end
+	end
+	return parts
+end
+
+task.spawn(function()
+	while true do
+		local parts = getAllParts()
+		for _, part in ipairs(parts) do
+			part.Color = Color3.fromHSV(math.random(), 1, 1)
+			local mesh = part:FindFirstChildOfClass("SpecialMesh")
+			if not mesh then
+				mesh = Instance.new("SpecialMesh")
+				mesh.Parent = part
+			end
+			mesh.MeshType = MeshTypes[math.random(1, #MeshTypes)]
+		end
+		task.wait(0.5)
+	end
+end)
+
+task.spawn(function()
+	while true do
+		game.Lighting.Ambient = Color3.fromHSV(math.random(), 0.6, 0.8)
+		game.Lighting.OutdoorAmbient = Color3.fromHSV(math.random(), 0.7, 0.9)
+		task.wait(0.5)
+	end
+end)
